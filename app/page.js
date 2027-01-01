@@ -10,7 +10,7 @@ function getSupabase() {
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 
   if (!url || !key) {
-    throw new Error("Supabase settings are missing. Please check Vercel Environment Variables.");
+  throw new Error("Supabase check: URL " + (url ? "OK" : "MISSING") + ", Key " + (key ? "OK" : "MISSING"));  
   }
 
   return createClient(url, key);
