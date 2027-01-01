@@ -4,11 +4,13 @@
 import { useState } from "react";
 import { createClient } from "@supabase/supabase-js";
 
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL,
-  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
-);
 
+function getSupabase() {
+  return createClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL,
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+  );
+}
 export default function Home() {
   const [language, setLanguage] = useState("Hindi");
   const [isSignup, setIsSignup] = useState(false);
@@ -23,8 +25,8 @@ export default function Home() {
     setMessage("Please wait...");
 
     if (isSignup) {
-      const { error } = await supabase.auth.signUp({
-        email,
+      const { error } = await .signUp({
+        email,getSupabase().auth
         password,
         options: {
           emailRedirectTo: window.location.origin
@@ -34,8 +36,8 @@ export default function Home() {
       setMessage(error ? error.message :
         "Account created! Please check your email.");
     } else {
-      const { error } = await supabase.auth.signInWithPassword({
-        email,
+      const { error } = await .signInWithPassword({
+        email,getSupabase().auth
         password
       });
 
@@ -44,8 +46,8 @@ export default function Home() {
   }
 
   async function handleGoogleLogin() {
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: "google",
+    const { error } = await .signInWithOAuth({
+      provider: "google",getSupabase().auth
       options: {
         redirectTo: window.location.origin
       }
